@@ -1,20 +1,83 @@
-.icons {
-  width: 10%;
+body {
+  background-color: rgb(12, 31, 82);
+}
+
+.title {
+  color: #0ae;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Firjar", sans-serif;
+  font-size: 250%;
+  font-weight: bold;
+  line-height: 10%;
+}
+
+.subtitle {
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Raleway", sans-serif;
+  font-size: 150%;
+  font-weight: bold;
+}
+
+.icons { /* icons change size based on screen width */
+  width: 15%;
   height: auto;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
+.grid { /* layout for portrait - 1x6 */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
 
-  @media (orientation: landscape) {
-    .grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+@media (orientation: landscape) { /* layout for landscape - 2x3 */
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
   }
+}
 
-.footer {
+/* main slider part */
+.slider {
+  -webkit-appearance: none; /* Override default CSS styles */
+  appearance: none;
+  width: 60%; 
+  height: 25px; 
+  background: none;
+  box-shadow: 0 0 0 5px white;
+  border-radius: 12px;
+}
+
+.slider::-webkit-slider-thumb { /* chromium-based slider handle customization */
+  -webkit-appearance: none; /* Override default look */
+  appearance: none;
+  width: 35px; 
+  height: 35px; 
+  border-radius: 50%;
+  background: #0ae;
+  cursor: pointer; 
+}
+
+.slider::-moz-range-thumb { /* mozilla-based slider handle customization */
+  width: 35px; 
+  height: 35px; 
+  border-radius: 50%;
+  background: #0ae; 
+  cursor: pointer; 
+}
+
+.footer { 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.seperator {
   display: inline;
+  color: #0ae;
+  font-family: "Raleway", sans-serif;
+  font-size: 50%;
 }

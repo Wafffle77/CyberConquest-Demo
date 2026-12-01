@@ -3,15 +3,17 @@
 	<head>
 		<title>CyberConquest Train Demo</title>
 		<link rel="stylesheet" type="text/css" href="index.css">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Firjar|Raleway">
 		<script type="text/javascript" src="index.js"></script>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta charset="UTF-8">
 		<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	</head>
-	<body>
+	<body onload="myFunction()">
 		<div class = "header"> 
 			<p class="title">CyberConquest Demo</p>
 			<p class="subtitle">DSU Beacom - 2nd Floor</p>
+			<br>
 		</div>
 
 		<div class = "grid">
@@ -45,12 +47,12 @@
 			</div>
 			<div class = "train"> 
 				<img class = "icons" src="placeholder.webp" alt="This is a placeholder; if you are seeing this, I fucked up.">
-				<input type="range" min="1" max="100" value="50" class="slider">
+				<p class = "seperator">0%</p> <input type="range" min="0" max="100" value="50" step="5" class="slider"> <p class = "seperator">100%</p>
 			</div>
 		</div>
 
 		<div class = "footer">
-			<p class = "seperator"> <a href="https://cyberconquest.org/">link text</a> • <a href="https://github.com/Wafffle77/CyberConquest-Demo">Github</a></p>
+			<p class = "seperator"> <a href="https://cyberconquest.org/">About</a> • <a href="https://github.com/Wafffle77/CyberConquest-Demo">Github</a></p>
 		</div>
 	</body>
 </html>
