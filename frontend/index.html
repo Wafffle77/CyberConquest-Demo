@@ -9,7 +9,7 @@
 		<meta charset="UTF-8">
 		<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	</head>
-	<body onload="myFunction()">
+	<body onload="load()">
 		<div class = "header"> 
 			<p class="title">CyberConquest Demo</p>
 			<p class="subtitle">DSU Beacom - 2nd Floor</p>
@@ -17,42 +17,54 @@
 		</div>
 
 		<div class = "grid">
-			<div class = "trafficLightFront">
+			<div class = "imageHolder">
 				<img class = "icons" src="placeholder.webp" alt="This is a placeholder; if you are seeing this, I fucked up.">
-				<input type="radio" id="red" name="trafficLightFront" value="RED">
-  				<input type="radio" id="yellow" name="trafficLightFront" value="YELLOW">
-  				<input type="radio" id="green" name="trafficLightFront" value="GREEN">
+				<div class = "trafficLightFront" id = "trafficLightFrontContainer">
+					<input type="radio" id="red" name="trafficLightFront" value="RED">
+					<input type="radio" id="yellow" name="trafficLightFront" value="YELLOW">
+					<input type="radio" id="green" name="trafficLightFront" value="GREEN">
+				</div>
 			</div>
-			<div class = "trafficLightBack">
+			<div class = "imageHolder">
 				<img class = "icons" src="placeholder.webp" alt="This is a placeholder; if you are seeing this, I fucked up.">
-  				<input type="radio" id="red" name="trafficLightBack" value="RED">
-  				<input type="radio" id="yellow" name="trafficLightBack" value="YELLOW">
-  				<input type="radio" id="green" name="trafficLightBack" value="GREEN">
+				<div class = "trafficLightBack" id = "trafficLightBackContainer">
+					<input type="radio" id="red" name="trafficLightBack" value="RED">
+					<input type="radio" id="yellow" name="trafficLightBack" value="YELLOW">
+					<input type="radio" id="green" name="trafficLightBack" value="GREEN">
+				</div>
 			</div>
-			<div class = "railroadCrossingFront"> 
+			<div class = "imageHolder">
 				<img class = "icons" src="placeholder.webp" alt="This is a placeholder; if you are seeing this, I fucked up.">
-				<input type="radio" id="up" name="railroadCrossingFront" value="UP">
-  				<input type="radio" id="down" name="railroadCrossingFront" value="DOWN">
+				<div class = "railroadCrossingFront" id = "railroadCrossingFrontContainer"> 
+					<input type="radio" id="up" name="railroadCrossingFront" value="UP">
+					<input type="radio" id="down" name="railroadCrossingFront" value="DOWN">
+				</div>
 			</div>
-			<div class = "railroadCrossingFront"> 
+			<div class = "imageHolder">
 				<img class = "icons" src="placeholder.webp" alt="This is a placeholder; if you are seeing this, I fucked up.">
-				<input type="radio" id="up" name="railroadCrossingBack" value="UP">
-  				<input type="radio" id="down" name="railroadCrossingBack" value="DOWN">
+				<div class = "railroadCrossingBack" id = "railroadCrossingBackContainer"> 
+					<input type="radio" id="up" name="railroadCrossingBack" value="UP">
+					<input type="radio" id="down" name="railroadCrossingBack" value="DOWN">
+				</div>
 			</div>
-			<div class = "crane">
+			<div class = "imageHolder">
 				<img class = "icons" src="placeholder.webp" alt="This is a placeholder; if you are seeing this, I fucked up.">
-				<input type="radio" id="up" name="crane" value="UP">
-  				<input type="radio" id="down" name="crane" value="DOWN">
-				<input type="radio" id="stop" name="crane" value="STOP">
+				<div class = "crane" id = "craneContainer">
+					<input type="radio" id="up" name="crane" value="UP">
+					<input type="radio" id="down" name="crane" value="DOWN">
+					<input type="radio" id="stop" name="crane" value="STOP">
+				</div>
 			</div>
-			<div class = "train"> 
+			<div class = "imageHolder">
 				<img class = "icons" src="placeholder.webp" alt="This is a placeholder; if you are seeing this, I fucked up.">
-				<p class = "seperator">0%</p> <input type="range" min="0" max="100" value="50" step="5" class="slider"> <p class = "seperator">100%</p>
+				<div class = "train" id = "trainContainer"> 
+					<p class = "seperator">0%&emsp;</p> <input type="range" min="0" max="100" value="50" step="5" class="slider"><p class = "seperator">&emsp;100%</p>
+				</div>
 			</div>
 		</div>
 
 		<div class = "footer">
-			<p class = "seperator"> <a href="https://cyberconquest.org/">About</a> • <a href="https://github.com/Wafffle77/CyberConquest-Demo">Github</a></p>
+			<p class = "seperator"> <a href="https://cyberconquest.org/">About</a>&emsp;⏺&emsp;<a href="https://github.com/Wafffle77/CyberConquest-Demo">Github</a></p>
 		</div>
 	</body>
 </html>

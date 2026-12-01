@@ -8,7 +8,7 @@ body {
   justify-content: center;
   align-items: center;
   font-family: "Firjar", sans-serif;
-  font-size: 250%;
+  font-size: 300%;
   font-weight: bold;
   line-height: 10%;
 }
@@ -19,7 +19,7 @@ body {
   justify-content: center;
   align-items: center;
   font-family: "Raleway", sans-serif;
-  font-size: 150%;
+  font-size: 200%;
   font-weight: bold;
 }
 
@@ -32,12 +32,24 @@ body {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
+  
 }
 
 @media (orientation: landscape) { /* layout for landscape - 2x3 */
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+.imageHolder {
+  display: flex;
+}
+
+.trafficLightFront, .trafficLightBack, .railroadCrossingFront, .railroadCrossingBack, .crane, .train {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 85%;
 }
 
 /* main slider part */
@@ -79,5 +91,16 @@ body {
   display: inline;
   color: #0ae;
   font-family: "Raleway", sans-serif;
-  font-size: 50%;
+  font-size: 200%;
+}
+
+a:link {
+  color: white;
+  font-weight: bolder;
+}
+
+a:visited {
+  color: white;
+  font-weight: bolder;
+  text-decoration: none;
 }
