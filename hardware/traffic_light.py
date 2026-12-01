@@ -39,6 +39,8 @@ class TrafficLight(DemoObject):
             self.set(TrafficLightColor.GREEN)
 
     def set(self, color: TrafficLightColor):
+        if color not in TrafficLightColor:
+            raise ValueError("Invalid color",color)
         self._red_led_port.value = color == TrafficLightColor.RED
         self._green_led_port.value = color == TrafficLightColor.GREEN
         self._yellow_led_port.value = color == TrafficLightColor.YELLOW
