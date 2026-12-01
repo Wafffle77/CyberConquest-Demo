@@ -1,0 +1,44 @@
+import enum
+import digitalio
+
+from .demo_object import DemoObject
+
+class CraneDirection(enum.Enum):
+    UP = "up"
+    DOWN = "down"
+
+class Crane(DemoObject):
+    _motor_port: int
+    _limit_switch: digitalio.DigitalInOut
+    _speed: int # 0 to 100
+    _direction: CraneDirection
+
+    def __init__(self, limit_switch_port: int):
+        self._limit_switch = digitalio.DigitalInOut(limit_switch_port)
+        self._limit_switch.direction = digitalio.Direction.INPUT
+        super().__init__()
+
+    async def _loop_handler(self) -> None:
+        cur_state = False
+        while True:
+            old_state = cur_state
+            cur_state = self._limit_switch.value
+            if cur_state < old_state:
+                self.switch_direction()
+            await asyncio.sleep(0.2)
+
+    def stop(self):
+        ...
+
+    def move(self, direction: CraneDirection):
+        self._direction = direction
+        ...
+
+    def switch_direction(self) -> None:
+        if self._direction == CraneDirection.UP:
+            self.move(CraneDirection.DOWN)
+        elif self._direction == CraneDirection.DOWN:
+            self.move(CraneDirection.UP)
+
+    def get_direction(self) -> CraneDirection:
+        return self._direction
