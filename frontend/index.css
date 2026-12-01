@@ -3,6 +3,18 @@
   height: auto;
 }
 
-.contents {
-    display: flex;
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (orientation: landscape) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+.footer {
+  display: inline;
 }
