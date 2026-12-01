@@ -1,13 +1,14 @@
 import _asyncio, asyncio
 
 class DemoObject:
-    _loop_handler_task: _asyncio.Task[None]
+    _loop_handler_task: _asyncio.Task[None] | None
 
     def __init__(self):
         self._loop_handler_task = asyncio.Task(self._loop_handler())
 
     def __del__(self):
-        self._loop_handler_task.cancel()
+        if self._loop_handler_task:
+            self._loop_handler_task.cancel()
 
     async def _loop_handler(self) -> None:
         '''

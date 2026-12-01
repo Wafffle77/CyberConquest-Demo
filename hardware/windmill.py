@@ -2,7 +2,7 @@ from .demo_object import DemoObject
 import aiohttp, asyncio
 import json, pathlib, tempfile, datetime
 
-async def get_wind_speed(client: aiohttp.ClientSession = aiohttp.ClientSession()):
+async def get_wind_speed():
     tmp = pathlib.Path(tempfile.gettempdir())
     try:
         with open(tmp / "weather_cache.json") as f:
@@ -14,7 +14,8 @@ async def get_wind_speed(client: aiohttp.ClientSession = aiohttp.ClientSession()
         wind_speed = 15
 
     if (datetime.datetime.now() - cache_time).total_seconds() > 300:
-        resp = await client.get("https://api.weather.gov/stations/KMDS/observations/latest")
+        with aiohttp.ClientSession() as client:
+            resp = await client.get("https://api.weather.gov/stations/KMDS/observations/latest")
         if resp.ok:
             body = await resp.json()
             wind_speed = int(body["properties"]["windSpeed"]["value"])
