@@ -18,6 +18,7 @@ class CrossingGuardPosition(Enum):
 class CraneDirection(Enum):
     UP = "up"
     DOWN = "down"
+    STOP = "stop"
 
 
 
@@ -33,7 +34,6 @@ class TrainSpeedRequest(BaseModel):
     train_speed: int # 0 to 100
 
 class CraneRequest(BaseModel):
-    crane_speed: int # 0 to 100
     crane_direction: CraneDirection
 
 
@@ -54,7 +54,6 @@ class StateResponse(BaseModel):
 class SystemState:
     def __init__(self):
         self.train_speed = 0
-        self.crane_speed = 0
         self.crane_direction = CraneDirection.UP
         self.crossing_guards = [CrossingGuardPosition.UP]
         self.traffic_lights = [TrafficLightColor.RED]
@@ -64,7 +63,6 @@ class SystemState:
             crossing_guards=self.crossing_guards,
             traffic_lights=self.traffic_lights,
             train_speed=self.train_speed,
-            crane_speed=self.crane_speed,
             crane_direction=self.crane_direction,
         )
 
@@ -75,6 +73,8 @@ state = SystemState()
 # FastAPI
 
 app = FastAPI()
+
+app.frontend("/", directory="../frontend")
 
 @app.get("/state", response_model=StateResponse)
 def get_state():
@@ -87,7 +87,6 @@ def set_train_speed(req: TrainSpeedRequest):
 
 @app.put("/crane", response_model=StateResponse)
 def set_crane(req: CraneRequest):
-    state.crane_speed = req.crane_speed
     state.crane_direction = req.crane_direction
     return state.to_response()
 
