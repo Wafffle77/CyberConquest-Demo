@@ -44,7 +44,6 @@ class StateResponse(BaseModel):
     crossing_guards: list[CrossingGuardPosition]
     traffic_lights: list[TrafficLightColor]
     train_speed: int
-    crane_speed: int # 0 to 100
     crane_direction: CraneDirection
 
 
