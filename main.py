@@ -1,50 +1,32 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from enum import Enum
-
-
-
-# Enums
-
-class TrafficLightColor(Enum):
-    RED = "red"
-    GREEN = "green"
-    YELLOW = "yellow"
-
-class CrossingGuardPosition(Enum):
-    UP = "up"
-    DOWN = "down"
-
-class CraneDirection(Enum):
-    UP = "up"
-    DOWN = "down"
-    STOP = "stop"
-
+import hardware
 
 
 # Request
 
 class CrossingGuardRequest(BaseModel):
-    crossing_guards: list[CrossingGuardPosition]
+    crossing_guards: list[hardware.CrossingGuardPosition]
 
 class TrafficLightRequest(BaseModel):
-    traffic_lights: list[TrafficLightColor]
+    traffic_lights: list[hardware.TrafficLightColor]
 
 class TrainSpeedRequest(BaseModel):
     train_speed: int # 0 to 100
 
 class CraneRequest(BaseModel):
-    crane_direction: CraneDirection
+    crane_direction: hardware.CraneDirection
 
 
 
 # Response
 
 class StateResponse(BaseModel):
-    crossing_guards: list[CrossingGuardPosition]
-    traffic_lights: list[TrafficLightColor]
+    crossing_guards: list[hardware.CrossingGuardPosition]
+    traffic_lights: list[hardware.TrafficLightColor]
     train_speed: int
-    crane_direction: CraneDirection
+    crane_direction: hardware.CraneDirection
 
 
 
@@ -53,9 +35,9 @@ class StateResponse(BaseModel):
 class SystemState:
     def __init__(self):
         self.train_speed = 0
-        self.crane_direction = CraneDirection.UP
-        self.crossing_guards = [CrossingGuardPosition.UP]
-        self.traffic_lights = [TrafficLightColor.RED]
+        self.crane_direction = hardware.CraneDirection.UP
+        self.crossing_guards = [hardware.CrossingGuardPosition.UP]
+        self.traffic_lights = [hardware.TrafficLightColor.RED]
 
     def to_response(self) -> StateResponse:
         return StateResponse(
@@ -71,7 +53,7 @@ state = SystemState()
 
 # FastAPI
 
-app = FastAPI()
+app: FastAPI = FastAPI()
 
 app.frontend("/", directory="../frontend")
 
