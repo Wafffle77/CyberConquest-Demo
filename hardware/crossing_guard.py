@@ -20,11 +20,12 @@ class CrossingGuard(DemoObject):
     down_position: float
     intersection: Intersection
 
-    def __init__(self, pin: Pin, up_position: float, down_position: float):
+    def __init__(self, pin: Pin, up_position: float, down_position: float, intersection: Intersection):
         self._pwm = pwmio.PWMOut(pin, duty_cycle=2 ** 15, frequency=50)
         self._servo = servo.Servo(self._pwm)
         self.up_position = up_position
         self.down_position = down_position
+        self.intersection = intersection
         super().__init__()
 
     async def _loop_handler(self) -> None:

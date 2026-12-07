@@ -1,5 +1,6 @@
 import enum
 import digitalio
+from adafruit_motor.motor import DCMotor
 
 from .demo_object import DemoObject
 
@@ -8,14 +9,16 @@ class CraneDirection(enum.Enum):
     DOWN = "down"
 
 class Crane(DemoObject):
-    _motor_port: int
+    _motor: DCMotor
     _limit_switch: digitalio.DigitalInOut
     _speed: int # 0 to 100
     _direction: CraneDirection
 
-    def __init__(self, limit_switch_port: int):
+    def __init__(self, motor: DCMotor, speed: int):
         self._limit_switch = digitalio.DigitalInOut(limit_switch_port)
         self._limit_switch.direction = digitalio.Direction.INPUT
+        self._motor = motor
+        self._speed = speed
         super().__init__()
 
     async def _loop_handler(self) -> None:
@@ -28,11 +31,14 @@ class Crane(DemoObject):
             await asyncio.sleep(0.2)
 
     def stop(self):
-        ...
+        self._motor.throttle = None
 
     def move(self, direction: CraneDirection):
         self._direction = direction
-        ...
+        if self._direction == CraneDirection.UP:
+            self._motor.throttle = self._speed / 100
+        elif self._direction == CraneDirection.DOWN:
+            self._motor.throttle = self._speed / -100
 
     def switch_direction(self) -> None:
         if self._direction == CraneDirection.UP:
