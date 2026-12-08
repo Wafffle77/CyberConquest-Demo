@@ -29,6 +29,7 @@ class TrafficLight(DemoObject):
         self.intersection = intersection
         # if self not in intersection.traffic_light:
         #     intersection.traffic_light.append(self)
+        self.set(TrafficLightColor.GREEN)
         super().__init__()
 
     async def _loop_handler(self) -> None:

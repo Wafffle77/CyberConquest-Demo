@@ -40,10 +40,11 @@ class Windmill(DemoObject):
     async def _loop_handler(self) -> None:
         while True:
             # wind_speed = await get_wind_speed()
-            wind_speed = int(math.sin(datetime.datetime.now().timestamp())*10+30)
+            # wind_speed = int(math.sin(datetime.datetime.now().timestamp())*10+30)
+            wind_speed = 0
             # print(wind_speed)
             self.spin(wind_speed)
-            await asyncio.sleep(0.5)
+            await asyncio.sleep(5)
 
     def spin(self, speed: int) -> None:
         if speed < 0:

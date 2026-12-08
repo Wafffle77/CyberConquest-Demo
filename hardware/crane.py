@@ -1,6 +1,8 @@
+import asyncio
 import enum
 import digitalio
 from adafruit_motor.motor import DCMotor
+from adafruit_blinka.microcontroller.generic_linux.raspberry_pi_pin import Pin
 
 from .demo_object import DemoObject
 
@@ -14,11 +16,14 @@ class Crane(DemoObject):
     _speed: int # 0 to 100
     _direction: CraneDirection
 
-    def __init__(self, motor: DCMotor, speed: int):
-        self._limit_switch = digitalio.DigitalInOut(limit_switch_port)
+    def __init__(self, motor: DCMotor, limit_switch: Pin, speed: int):
+        self._limit_switch = digitalio.DigitalInOut(limit_switch)
         self._limit_switch.direction = digitalio.Direction.INPUT
+        self._limit_switch.pull = digitalio.Pull.UP
         self._motor = motor
         self._speed = speed
+        self._direction = CraneDirection.UP
+        self.move(CraneDirection.UP)
         super().__init__()
 
     async def _loop_handler(self) -> None:
@@ -31,7 +36,7 @@ class Crane(DemoObject):
             await asyncio.sleep(0.2)
 
     def stop(self):
-        self._motor.throttle = None
+        self._motor.throttle = 0
 
     def move(self, direction: CraneDirection):
         self._direction = direction

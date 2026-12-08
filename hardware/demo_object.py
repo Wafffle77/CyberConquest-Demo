@@ -4,7 +4,17 @@ class DemoObject:
     _loop_handler_task: _asyncio.Task[None] | None
 
     def __init__(self):
-        self._loop_handler_task = asyncio.Task(self._loop_handler())
+
+        async def _loop_handler_wrapper():
+            while True:
+                try:
+                    await self._loop_handler()
+                    break
+                except Exception as e:
+                    print(e)
+                    await asyncio.sleep(1)
+
+        self._loop_handler_task = asyncio.Task(_loop_handler_wrapper())
 
     def __del__(self):
         if self._loop_handler_task:

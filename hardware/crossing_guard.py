@@ -26,6 +26,7 @@ class CrossingGuard(DemoObject):
         self.up_position = up_position
         self.down_position = down_position
         self.intersection = intersection
+        self.up()
         super().__init__()
 
     async def _loop_handler(self) -> None:
