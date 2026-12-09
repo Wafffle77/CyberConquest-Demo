@@ -7,7 +7,6 @@ import neopixel
 from adafruit_blinka.microcontroller.generic_micropython import Pin
 
 from .demo_object import DemoObject
-from .intersection import Intersection
 
 MIN_SPACE_BETWEEN_CARS = 10
 CAR_SPAWN_CHANCE = 0.5
@@ -87,8 +86,8 @@ class Cars(DemoObject):
 
     async def _loop_handler(self) -> None:
         while True:
-            for pos,i in self.intersections.items():
-                if i.closed():
+            for pos,o in self.obstacles.items():
+                if any(i.blocked() for i in o):
                     self.add_stop_position(pos)
                 else:
                     self.remove_stop_position(pos)
@@ -98,7 +97,7 @@ class Cars(DemoObject):
             self.create_new_car_if_needed()
             await asyncio.sleep(0.05)
 
-    def __init__(self, strip_pin: Pin, pixel_count: int, intersections: dict[int,Intersection]):
+    def __init__(self, strip_pin: Pin, pixel_count: int, obstacles: dict[int,list[TrafficLight|CrossingGuard]]):
         """
         Setup the car controller
         @param pixel_count: Number of pixels in the neopixel strip
@@ -114,7 +113,7 @@ class Cars(DemoObject):
         self.cars: list[Car] = []
         self.stop_positions: set[int] = set()
         self.total_spawned = 0
-        self.intersections = intersections
+        self.obstacles = obstacles
         super().__init__()
 
     def add_stop_position(self, pos: int):

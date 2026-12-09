@@ -54,3 +54,6 @@ class CrossingGuard(DemoObject):
 
     def get(self) -> CrossingGuardPosition:
         return self._cur_position
+
+    def blocked(self) -> bool:
+        return self.get() == CrossingGuardPosition.DOWN

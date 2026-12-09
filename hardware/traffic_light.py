@@ -49,3 +49,6 @@ class TrafficLight(DemoObject):
 
     def get(self) -> TrafficLightColor:
         return self._color
+
+    def blocked(self) -> bool:
+        return self.get() == TrafficLightColor.RED
