@@ -48,4 +48,4 @@ class TrafficLight(DemoObject):
         self._color = color
 
     def get(self) -> TrafficLightColor:
-        return self.color
+        return self._color
