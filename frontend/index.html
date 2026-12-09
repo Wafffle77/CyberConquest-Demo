@@ -4,12 +4,12 @@
 		<title>CyberConquest Train Demo</title>
 		<link rel="stylesheet" type="text/css" href="index.css">
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Firjar|Raleway">
-		<script type="text/javascript" src="index.js"></script>
+		<script async defer type="text/javascript" src="index.js"></script>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta charset="UTF-8">
 		<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	</head>
-	<body onload="load()">
+	<body>
 		<div class = "header"> 
 			<p class="title">CyberConquest Demo</p>
 			<p class="subtitle">DSU Beacom - 2nd Floor</p>
@@ -20,45 +20,45 @@
 			<div class = "imageHolder">
 				<img class = "icons" src="icons/iconLightFront.png" alt="Icon for the front traffic light controls section.">
 				<div class = "trafficLightFront" id = "trafficLightFrontContainer">
-					<input type="radio" id="red" name="trafficLightFront" value="red" onclick="setLight()">
-					<input type="radio" id="yellow" name="trafficLightFront" value="yellow" onclick="setLight()">
-					<input type="radio" id="green" name="trafficLightFront" value="green" onclick="setLight()">
+					<input type="radio" class="traffic-light-radio" name="trafficLightFront" value="red">
+					<input type="radio" class="traffic-light-radio" name="trafficLightFront" value="yellow">
+					<input type="radio" class="traffic-light-radio" name="trafficLightFront" value="green">
 				</div>
 			</div>
 			<div class = "imageHolder">
 				<img class = "icons" src="icons/iconLightBack.png" alt="Icon for the back traffic light controls section.">
 				<div class = "trafficLightBack" id = "trafficLightBackContainer">
-					<input type="radio" id="red" name="trafficLightBack" value="red" onclick="setLight()">
-					<input type="radio" id="yellow" name="trafficLightBack" value="yellow" onclick="setLight()">
-					<input type="radio" id="green" name="trafficLightBack" value="green" onclick="setLight()">
+					<input type="radio" class="traffic-light-radio" name="trafficLightBack" value="red">
+					<input type="radio" class="traffic-light-radio" name="trafficLightBack" value="yellow">
+					<input type="radio" class="traffic-light-radio" name="trafficLightBack" value="green">
 				</div>
 			</div>
 			<div class = "imageHolder">
 				<img class = "icons" src="icons/iconCrossingFront.png" alt="Icon for the front railroad crossing controls section.">
-				<div class = "railroadCrossingFront" id = "railroadCrossingFrontContainer"> 
-					<input type="radio" id="up" name="railroadCrossingFront" value="up" onclick="setCrossing()">
-					<input type="radio" id="down" name="railroadCrossingFront" value="down" onclick="setCrossing()">
+				<div class = "crossingGuardFront" id = "crossingGuardFrontContainer"> 
+					<input type="radio" class="crossing-guard-radio" name="crossingGuardFront" value="up">
+					<input type="radio" class="crossing-guard-radio" name="crossingGuardFront" value="down">
 				</div>
 			</div>
 			<div class = "imageHolder">
 				<img class = "icons" src="icons/iconCrossingBack.png" alt="Icon for the front railroad crossing controls section.">
-				<div class = "railroadCrossingBack" id = "railroadCrossingBackContainer"> 
-					<input type="radio" id="up" name="railroadCrossingBack" value="up" onclick="setCrossing()">
-					<input type="radio" id="down" name="railroadCrossingBack" value="down" onclick="setCrossing()">
+				<div class = "crossingGuardBack" id = "crossingGuardBackContainer"> 
+					<input type="radio" class="crossing-guard-radio" name="crossingGuardBack" value="up">
+					<input type="radio" class="crossing-guard-radio" name="crossingGuardBack" value="down">
 				</div>
 			</div>
 			<div class = "imageHolder">
 				<img class = "icons" src="icons/iconCrane.png" alt="Icon for the crane controls section.">
 				<div class = "crane" id = "craneContainer">
-					<input type="radio" id="up" name="crane" value="up" onclick="setCrane(this)">
-					<input type="radio" id="down" name="crane" value="down" onclick="setCrane(this)">
-					<input type="radio" id="stop" name="crane" value="stop" onclick="setCrane(this)">
+					<input type="radio" class="crane-radio" name="crane" value="up">
+					<input type="radio" class="crane-radio" name="crane" value="down">
+					<input type="radio" class="crane-radio" name="crane" value="stop">
 				</div>
 			</div>
 			<div class = "imageHolder">
 				<img class = "icons" src="icons/iconTrain.png" alt="Icon for the trains controls section.">
 				<div class = "train" id = "trainContainer"> 
-					<p class = "seperator">0%&emsp;</p> <input type="range" min="0" max="100" value="50" step="5" class="slider" onclick="setTrainSpeed(this)"><p class = "seperator">&emsp;100%</p>
+					<p class = "seperator">0%&emsp;</p> <input type="range" min="0" max="100" value="50" step="5" class="train-slider slider"><p class = "seperator">&emsp;100%</p>
 				</div>
 			</div>
 		</div>

@@ -45,7 +45,7 @@ body {
   display: flex;
 }
 
-.trafficLightFront, .trafficLightBack, .railroadCrossingFront, .railroadCrossingBack, .crane, .train {
+.trafficLightFront, .trafficLightBack, .crossingGuardFront, .crossingGuardBack, .crane, .train {
   display: flex;
   justify-content: center;
   align-items: center;
