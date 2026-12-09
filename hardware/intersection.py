@@ -55,9 +55,9 @@ class Intersection(DemoObject):
                     f.set_result(None)
                 fq.clear()
 
-        self._enter_thread = Thread(target=read_thread, args=(self._enter_pn532, self._entered_futures))
+        self._enter_thread = Thread(target=read_thread, args=(self._enter_pn532, self._entered_futures), daemon=True)
         self._enter_thread.start()
-        self._exit_thread = Thread(target=read_thread, args=(self._exit_pn532, self._exited_futures))
+        self._exit_thread = Thread(target=read_thread, args=(self._exit_pn532, self._exited_futures), daemon=True)
         self._exit_thread.start()
 
     def entered(self) -> asyncio.Future[None]:
