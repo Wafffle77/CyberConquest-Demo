@@ -14,7 +14,7 @@ class DemoObject:
                     print(e)
                     await asyncio.sleep(1)
 
-        self._loop_handler_task = asyncio.Task(_loop_handler_wrapper())
+        self._loop_handler_task = asyncio.Task(_loop_handler_wrapper(), loop=asyncio.get_running_loop())
 
     def __del__(self):
         if self._loop_handler_task:
