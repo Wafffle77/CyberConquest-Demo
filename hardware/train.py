@@ -21,7 +21,7 @@ class Train(DemoObject):
             val = 0
         if val > 100:
             val = 100
-        self._motor.throttle = val / 100.0
+        self._motor.throttle = val / -100.0
         self._speed = val
 
     def get_speed(self) -> int:
