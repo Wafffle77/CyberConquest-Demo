@@ -1,8 +1,8 @@
 from .demo_object import DemoObject
 import aiohttp, asyncio
-from adafruit_motor.motor import DCMotor
+from adafruit_motor.motor import DCMotor, SLOW_DECAY
 import json, pathlib, tempfile, datetime
-import math
+import random
 
 
 async def get_wind_speed():
@@ -32,19 +32,19 @@ class Windmill(DemoObject):
     _motor: DCMotor
     _speed: int # 0 to 100
 
-    def __init__(self, motor_port: DCMotor):
-        self._motor = motor_port
+    def __init__(self, motor: DCMotor):
+        self._motor = motor
+        self._motor.decay_mode = SLOW_DECAY
         self._speed = 0
         super().__init__()
 
     async def _loop_handler(self) -> None:
         while True:
-            # wind_speed = await get_wind_speed()
-            wind_speed = int(math.sin(datetime.datetime.now().timestamp())*10+30)
-            # wind_speed = 0
-            # print(wind_speed)
-            self.spin(wind_speed)
-            await asyncio.sleep(5)
+            for i in range(100,0,-20):
+                self.spin(i)
+                await asyncio.sleep(10/i)
+            self.stop()
+            await asyncio.sleep(random.randint(13,27))
 
     def spin(self, speed: int) -> None:
         if speed < 0:
