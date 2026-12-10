@@ -3,7 +3,7 @@ from typing import Annotated
 from pydantic import BaseModel
 from enum import Enum
 import board, adafruit_motorkit
-from datetime import datetime
+from datetime import datetime, timedelta
 import time
 
 import busio
@@ -55,6 +55,14 @@ def to_response() -> StateResponse:
 async def lifespan(app: FastAPI):
     global demo
     demo = await init_demo()
+    last_intersection_time = datetime.now()
+    while True:
+        if demo.train.get_speed() != 0:
+            if demo.intersection_back.closed():
+                last_intersection_time = datetime.now() 
+            elif datetime.now() - last_intersection_time > timedelta(minutes=5):
+                error
+        await asyncio.sleep(2)
     yield
     demo.stop()
  
