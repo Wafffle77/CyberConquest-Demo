@@ -46,5 +46,5 @@
     Array.from(document.querySelectorAll("input.train-slider")).forEach(e => e.addEventListener("input", trainSliderHandler));
 
     await refreshState();
-    setInterval(refreshState, 1000);
+    setInterval(refreshState, 5000);
 })();
