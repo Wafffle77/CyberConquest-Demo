@@ -14,6 +14,9 @@ MIN_CAR_LENGTH = 0
 MAX_CAR_LENGTH = 3
 COLLISION_TIME = 30
 
+class Obstacle:
+    def blocked(self) -> bool:
+        ...
 
 @dataclasses.dataclass
 class Car:
@@ -97,7 +100,7 @@ class Cars(DemoObject):
             self.create_new_car_if_needed()
             await asyncio.sleep(0.05)
 
-    def __init__(self, strip_pin: Pin, pixel_count: int, obstacles: dict[int,list[TrafficLight|CrossingGuard]]):
+    def __init__(self, strip_pin: Pin, pixel_count: int, obstacles: dict[int,list[Obstacle]]):
         """
         Setup the car controller
         @param pixel_count: Number of pixels in the neopixel strip
