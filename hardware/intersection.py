@@ -1,6 +1,7 @@
 import asyncio
 from asyncio.futures import Future
 from threading import Thread
+import time
 
 from .demo_object import DemoObject
 
@@ -53,6 +54,7 @@ class Intersection(DemoObject):
                     except Exception as e:
                         print(e)
                         reader.reset()
+                        time.sleep(1)
                     # print("Reading")
                 # print(uid)
                 for f in fq:
