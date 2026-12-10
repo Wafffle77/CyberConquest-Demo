@@ -6,6 +6,7 @@ import digitalio
 from datetime import datetime
 
 import hardware
+from demo import init_demo
 from adafruit_blinka.microcontroller.generic_linux.raspberry_pi_pin import Pin
 
 
@@ -72,46 +73,9 @@ async def test_crane(crane: hardware.Crane):
     print("All done!")
     crane.stop()
 
-async def flip_pin(p: Pin):
-    p2 = digitalio.DigitalInOut(p)
-    p2.direction = digitalio.Direction.OUTPUT
-    p2.value = True
-    await asyncio.sleep(1)
-    p2.value = False
-
 async def main():
-    mk = adafruit_motorkit.MotorKit()
-
-    await flip_pin(board.D25)
-    await asyncio.sleep(1)
-
-    while True:
-        try:
-            i2c1 = busio.I2C(board.SCL, board.SDA)
-            i2c2 = busio.I2C(board.D1, board.D0)
-            i1 = hardware.Intersection(i2c2,i2c1)
-            i2 = hardware.ReverseIntersection(i1)
-            break
-        except Exception as e:
-            print(datetime.now(), e)
-            await asyncio.sleep(1)
-
-    tl1 = hardware.TrafficLight(board.D6, board.D26, board.D19, i1)
-    tl2 = hardware.TrafficLight(board.D16, board.D20, board.D21, i2)
-    cg1 = hardware.CrossingGuard(board.D23, 90, 100, i1)
-    cg2 = hardware.CrossingGuard(board.D13, 90, 180, i2)
-    wm1 = hardware.Windmill(mk.motor1)
-    # wm2 = hardware.Windmill(mk.motor2)
-    train = hardware.Train(mk.motor3)
-    crane = hardware.Crane(mk.motor2, board.D27, 50)
-    cars = hardware.Cars(board.D18, 155, {31: i1, 60: i2})
-
-    async def stop():
-        wm1.stop()
-        # wm2.stop()
-        train.stop()
-        crane.stop()
-        exit(0)
+    
+    demo = await init_demo()
 
     async def watch_for_errors(do: list[asyncio.Task[None]]):
         for result in asyncio.as_completed(do):
@@ -120,21 +84,25 @@ async def main():
                 print(await result)
             except Exception as e:
                 print(e)
-                await stop()
+                demo.stop()
+                exit(1)
 
-    watcher = asyncio.Task(watch_for_errors([demo_thing._loop_handler_task for demo_thing in (i1,tl1,tl2,cg1,cg2,wm1,train,cars,crane) if demo_thing._loop_handler_task]))
+    async def stop():
+        demo.stop()
+
+    watcher = asyncio.Task(watch_for_errors([demo_thing._loop_handler_task for demo_thing in (demo.intersection_back,demo.traffic_light_back,demo.traffic_light_front,demo.crossing_guard_back,demo.crossing_guard_front,demo.windmill,demo.train,demo.cars,demo.crane) if demo_thing._loop_handler_task]))
 
     COMPONENTS = {
-        "traffic lights 1": [test_traffic_lights, tl1],
-        "traffic lights 2": [test_traffic_lights, tl2],
-        "crossing guard 1": [test_crossing_guard, cg1],
-        "crossing guard 2": [test_crossing_guard, cg2],
-        "windmill 1": [test_windmill, wm1],
+        "traffic lights 1": [test_traffic_lights, demo.traffic_light_back],
+        "traffic lights 2": [test_traffic_lights, demo.traffic_light_front],
+        "crossing guard 1": [test_crossing_guard, demo.crossing_guard_back],
+        "crossing guard 2": [test_crossing_guard, demo.crossing_guard_front],
+        "windmill 1": [test_windmill, demo.windmill],
         # "windmill 2": [test_windmill, wm2],
-        "train": [test_train, train],
-        "train long": [test_train_long, train],
-        "intersection": [test_intersection, i1],
-        "crane": [test_crane, crane],
+        "train": [test_train, demo.train],
+        "train long": [test_train_long, demo.train],
+        "intersection": [test_intersection, demo.intersection_back],
+        "crane": [test_crane, demo.crane],
         "wait": [asyncio.sleep, 5],
         "long wait": [asyncio.sleep, 30],
         "quit": [stop],
@@ -142,14 +110,14 @@ async def main():
 
     if SINGLE_TEST_OVERRIDE != None:
         print(await COMPONENTS[SINGLE_TEST_OVERRIDE][0](*COMPONENTS[SINGLE_TEST_OVERRIDE][1:]))
-        await stop()
+        demo.stop()
         return
     
     last_component = None
-    while True:
+    while last_component != "quit":
         if watcher.done():
             print(await watcher)
-            await stop()
+            demo.stop()
         print("Select a test to run:")
         for name in COMPONENTS:
             print(f" - {name}")
@@ -163,6 +131,7 @@ async def main():
         if component in COMPONENTS:
             ret = await COMPONENTS[component][0](*COMPONENTS[component][1:])
             print(ret)
+    demo.stop()
 
 if __name__ == "__main__":
     asyncio.run(main())
