@@ -38,21 +38,10 @@ class Demo:
 
 async def init_demo():
     mk = adafruit_motorkit.MotorKit()
-    nfc_shutoff = digitalio.DigitalInOut(board.D25)
-    nfc_shutoff.direction = digitalio.Direction.OUTPUT
-    while True:
-        try:
-            i2c1 = busio.I2C(board.SCL, board.SDA)
-            i2c2 = busio.I2C(board.D1, board.D0)
-            intersection_back = hardware.Intersection(i2c1,i2c2)
-            intersection_front = hardware.ReverseIntersection(intersection_back)
-            break
-        except Exception as e:
-            print(datetime.now(), "resetting nfc:",e)
-            nfc_shutoff.value = True
-            await asyncio.sleep(1)
-            nfc_shutoff.value = False
-            await asyncio.sleep(1)
+    i2c1 = busio.I2C(board.SCL, board.SDA)
+    i2c2 = busio.I2C(board.D1, board.D0)
+    intersection_back = hardware.Intersection(i2c1, i2c2, board.D25)
+    intersection_front = hardware.ReverseIntersection(intersection_back)
     traffic_light_back    = hardware.TrafficLight(board.D6, board.D26, board.D19, intersection_front)
     traffic_light_front   = hardware.TrafficLight(board.D16, board.D20, board.D21, intersection_back)
     crossing_guard_back   = hardware.CrossingGuard(board.D24, 90, 180, intersection_front)

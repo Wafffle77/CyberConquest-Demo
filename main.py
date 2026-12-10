@@ -90,7 +90,7 @@ def set_crane(req: CraneRequest):
 
 @app.put("/crossing_guards/{crossing_guard}", response_model=StateResponse)
 def set_crossing_guards(body: Annotated[CrossingGuardRequest, Body()], crossing_guard: Annotated[str, Path(title="crossing_guard")]):
-    print(body.position, crossing_guard)
+    # print(body.position, crossing_guard)
     {
         "crossingGuardBack": demo.crossing_guard_back,
         "crossingGuardFront": demo.crossing_guard_front,
@@ -99,9 +99,13 @@ def set_crossing_guards(body: Annotated[CrossingGuardRequest, Body()], crossing_
 
 @app.put("/traffic_lights/{traffic_light}", response_model=StateResponse)
 def set_traffic_lights(body: Annotated[TrafficLightRequest, Body()], traffic_light: Annotated[str, Path(title="traffic_light")]):
-    print(body.color, traffic_light)
+    # print(body.color, traffic_light)
     {
         "trafficLightBack": demo.traffic_light_back,
         "trafficLightFront": demo.traffic_light_front,
     }[traffic_light].set(body.color)
     return to_response()
+
+@app.get("/reset_nfc")
+def reset_nfc_handler():
+    demo.intersection_back.reset_nfc()
