@@ -1,14 +1,14 @@
 body {
-  background-color: rgb(12, 31, 82);
+  background-color: rgb(27, 38, 65);
 }
 
 .title {
-  color: #0ae;
+  color: rgb(70, 189, 243);
   display: flex;
   justify-content: center;
   align-items: center;
   font-family: "Firjar", sans-serif;
-  font-size: 300%;
+  font-size: clamp(1rem, 3vw + 1.5rem, 4.5rem);
   font-weight: bold;
   line-height: 10%;
 }
@@ -19,13 +19,13 @@ body {
   justify-content: center;
   align-items: center;
   font-family: "Raleway", sans-serif;
-  font-size: 200%;
+  font-size: clamp(1rem, 0.5vw + 1.25rem, 2rem);
   font-weight: bold;
 }
 
 .icons { /* icons change size based on screen width */
   width: 15%;
-  height: auto;
+  object-fit: contain
 }
 
 .grid { /* layout for portrait - 1x6 */
@@ -49,89 +49,77 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 85%;
+  width: 100%;
 }
-/*
- <style>
-.radio-wrapper { display: flex; align-items: center; }
-.radio-wrapper input[type="radio"] {
+
+/* radio buttons */
+label.radio-option {
+  display: inline-flex;
+  align-items: center; /* vertically centers the emoji against the radio */
+  gap: 0.3vh;
+  /*padding-right: 2.5vh; /* space to the left of the radio */
+  color: white;
+  font-size: 3vh; /* emoji size */
+  line-height: 1;
+  cursor: pointer;
+}
+
+label.radio-option span {
+  transform: translateY(-2px);
+}
+
+input[type="radio"] {
   appearance: none;
   -webkit-appearance: none;
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  border: 5px solid #62a0ea;
+  flex-shrink: 0;
+  width: calc(3rem + 2vw);
+  height: calc(3rem + 2vw);
+  margin: 0;
+  border: 0.2rem solid white;
   border-radius: 50%;
-  background: #1a5fb4;
-  cursor: pointer;
-  position: relative;
-  margin-right: 20px;
-  box-sizing: border-box;
-}
-.radio-wrapper input[type="radio"]:checked {
-  border-color: #f6f5f4;
-}
-.radio-wrapper input[type="radio"]::after {
-  content: "";
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) scale(1);
-  opacity: 0;
-  transition: opacity .12s ease-in-out, background-color .12s ease-in-out;
-  background: #1a5fb4;
-}
-.radio-wrapper input[type="radio"]:checked::after {
-  opacity: 1;
-}
-.radio-wrapper label {
-  font-size: 16px;
-  color: #000;
+  background: transparent;
   cursor: pointer;
 }
-</style>
 
-<!-- Example: two radios in the same group (same name) -->
-<div class="radio-wrapper">
-  <input type="radio" id="radioA" name="customRadioGroup">
-  <label for="radioA">Option A</label>
-</div>
-<div class="radio-wrapper">
-  <input type="radio" id="radioB" name="customRadioGroup">
-  <label for="radioB">Option B</label>
-</div>*/
+input[type="radio"]:checked {
+  background: radial-gradient(circle, #fff 0 28%, transparent 30%);
+}
 
-/* main slider part */
+input[type="radio"]:focus-visible {
+  outline: 2px dashed #fff;
+  outline-offset: 4px;
+}
+
+
+/* slider */
 .slider {
   -webkit-appearance: none; /* Override default CSS styles */
   appearance: none;
-  width: 60%; 
+  width: 60%;
   height: 25px; 
   background: none;
-  box-shadow: 0 0 0 5px white;
+  box-shadow: 0 0 0 4px white;
   border-radius: 12px;
 }
 
 .slider::-webkit-slider-thumb { /* chromium-based slider handle customization */
   -webkit-appearance: none; /* Override default look */
   appearance: none;
-  width: 35px; 
-  height: 35px; 
+  width: 33px;
+  height: 33px;
   border-radius: 50%;
-  background: #0ae;
+  background: rgb(70, 189, 243);
   cursor: pointer; 
 }
 
 .slider::-moz-range-thumb { /* mozilla-based slider handle customization */
-  width: 35px; 
-  height: 35px; 
+  width: 33px;
+  height: 33px;
   border-radius: 50%;
-  background: #0ae; 
+  background: rgb(70, 189, 243);
   cursor: pointer; 
 }
+
 
 .footer { 
   display: flex;
@@ -141,9 +129,9 @@ body {
 
 .seperator {
   display: inline;
-  color: #0ae;
+  color: rgb(70, 189, 243);
   font-family: "Raleway", sans-serif;
-  font-size: 200%;
+  font-size: clamp(1rem, 0.5vw + 1.25rem, 2rem);
 }
 
 a:link {
