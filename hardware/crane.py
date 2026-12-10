@@ -18,6 +18,7 @@ class Crane(DemoObject):
     _limit_switch: digitalio.DigitalInOut
     _speed: int # 0 to 100
     _direction: CraneDirection
+    last_switch_hit: datetime
 
     def __init__(self, motor: DCMotor, limit_switch: Pin, speed: int):
         self._limit_switch = digitalio.DigitalInOut(limit_switch)
@@ -25,8 +26,7 @@ class Crane(DemoObject):
         self._limit_switch.pull = digitalio.Pull.UP
         self._motor = motor
         self._speed = speed
-        self._duty_cycle: timedelta = timedelta(seconds=1)
-        self._last_switch_hit = datetime.now()
+        self.last_switch_hit = datetime.now()
         self._direction = CraneDirection.UP
         self.move(CraneDirection.UP)
         super().__init__()
@@ -38,8 +38,7 @@ class Crane(DemoObject):
             cur_state = self._limit_switch.value
             if cur_state < old_state:
                 self.switch_direction()
-                last_duty_cycle = datetime.now() - self._last_switch_hit
-                self._duty_cycle = (self._duty_cycle + last_duty_cycle) / 2
+                self.last_switch_hit = datetime.now()
             await asyncio.sleep(0.2)
 
     def stop(self):
