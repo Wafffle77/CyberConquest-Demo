@@ -4,13 +4,15 @@ from pydantic import BaseModel
 from enum import Enum
 import board, adafruit_motorkit
 from datetime import datetime, timedelta
-import time
+import time, random, asyncio
 
 import busio
 import digitalio
 
 import hardware
 from demo import init_demo
+import notifications
+
 from contextlib import asynccontextmanager
 
 # Request
@@ -51,20 +53,49 @@ def to_response() -> StateResponse:
         crane_direction=demo.crane.get_direction(),
     )
 
+async def train_watcher():
+    await asyncio.sleep(30)
+    last_intersection_time = datetime.now()
+    last_notification = datetime.fromtimestamp(0)
+    cur_state = demo.intersection_back.closed()
+
+    while True:
+        last_state = cur_state
+        cur_state = demo.intersection_back.closed()
+        if demo.train.get_speed() != 0:
+            if last_state != cur_state:
+                last_intersection_time = datetime.now()
+            elif all((
+                last_intersection_time < datetime.now()-timedelta(minutes=5),
+                demo.train.get_speed() != 0,
+                last_notification < datetime.now()-timedelta(hours=2),
+            )):
+                last_notification = datetime.now()
+                await notifications.log_and_notify(f"BREAKING NEWS: Train has (likely) derailed. {random.randint(5,10)} civilians dead.")
+        await asyncio.sleep(2)
+
+async def crane_watcher():
+    await asyncio.sleep(30)
+    last_notification = datetime.fromtimestamp(0)
+    while True:
+        if all((demo.crane.get_direction() != hardware.CraneDirection.STOP,
+               demo.crane.last_switch_hit < datetime.now()-timedelta(minutes=2),
+               last_notification < datetime.now()-timedelta(hours=2)
+            )):
+            last_notification = datetime.now()
+            await notifications.log_and_notify(f"BREAKING NEWS: Crane has collapsed. {random.randint(5,10)} civilians dead.")
+        await asyncio.sleep(30)
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global demo
     demo = await init_demo()
-    last_intersection_time = datetime.now()
-    while True:
-        if demo.train.get_speed() != 0:
-            if demo.intersection_back.closed():
-                last_intersection_time = datetime.now() 
-            elif datetime.now() - last_intersection_time > timedelta(minutes=5):
-                error
-        await asyncio.sleep(2)
+    train_watcher_task = asyncio.create_task(train_watcher())
+    crane_watcher_task = asyncio.create_task(crane_watcher())
     yield
     demo.stop()
+    train_watcher_task.cancel()
+    crane_watcher_task.cancel()
  
 # FastAPI
 
@@ -78,7 +109,10 @@ def get_state():
 
 @app.put("/train", response_model=StateResponse)
 def set_train_speed(req: TrainSpeedRequest):
-    demo.train.set_speed(req.train_speed)
+    if req.train_speed < 15:
+        demo.train.stop()
+    else:
+        demo.train.set_speed(int(req.train_speed * 0.5)+50)
     return to_response()
 
 @app.put("/crane", response_model=StateResponse)
