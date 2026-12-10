@@ -48,7 +48,11 @@ class Intersection(DemoObject):
             while True:
                 uid = None
                 while uid is None:
-                    uid = reader.read_passive_target(timeout=0.5)
+                    try:
+                        uid = reader.read_passive_target(timeout=0.5)
+                    except Exception as e:
+                        print(e)
+                        reader.reset()
                     # print("Reading")
                 # print(uid)
                 for f in fq:
