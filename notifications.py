@@ -1,8 +1,8 @@
-import datetime, aiohttp, asyncio
+import datetime, aiohttp, os
 
 LOG_FILE = "./log.txt"
 # This is a temporary webhook, the final one won't be in git :)
-WEBHOOK_URL="https://discord.com/api/webhooks/1580643293467906202/fvz-FiN2RPq84LfkHc21DWKkCeK-3_3glgUeUufJkSiSMuweLLDkyLrRXkyF0xMlOFdN"
+WEBHOOK_URL=os.environ["DISCORD_WEBHOOK_URL"]
 
 def log(mesg: str) -> None:
     try:
@@ -15,8 +15,9 @@ def log(mesg: str) -> None:
 
 # PUT request to discord webhook
 async def notify(mesg: str) -> None:
+    time = datetime.datetime.now()
     async with aiohttp.ClientSession() as client:
-        await client.put(url=WEBHOOK_URL, json={"content":mesg}, headers={"Content-Type": "application/json"})
+        await client.post(url=WEBHOOK_URL, json={"content":f'{time.strftime("%Y-%m-%d %H:%M:%S")} -- {mesg}'}, headers={"Content-Type": "application/json"})
 
 
 async def log_and_notify(mesg: str) -> None:

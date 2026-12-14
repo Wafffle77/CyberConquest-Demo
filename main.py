@@ -49,7 +49,7 @@ def to_response() -> StateResponse:
         crossing_guard_front=demo.crossing_guard_front.get(),
         traffic_light_back=demo.traffic_light_back.get(),
         traffic_light_front=demo.traffic_light_front.get(),
-        train_speed=demo.train.get_speed(),
+        train_speed=(demo.train.get_speed()-50)*2,
         crane_direction=demo.crane.get_direction(),
     )
 
@@ -72,6 +72,7 @@ async def train_watcher():
             )):
                 last_notification = datetime.now()
                 await notifications.log_and_notify(f"BREAKING NEWS: Train has (likely) derailed. {random.randint(5,10)} civilians dead.")
+                demo.train.stop()
         await asyncio.sleep(2)
 
 async def crane_watcher():
@@ -84,6 +85,7 @@ async def crane_watcher():
             )):
             last_notification = datetime.now()
             await notifications.log_and_notify(f"BREAKING NEWS: Crane has collapsed. {random.randint(5,10)} civilians dead.")
+            demo.crane.stop()
         await asyncio.sleep(30)
 
 @asynccontextmanager
@@ -92,6 +94,7 @@ async def lifespan(app: FastAPI):
     demo = await init_demo()
     train_watcher_task = asyncio.create_task(train_watcher())
     crane_watcher_task = asyncio.create_task(crane_watcher())
+    await notifications.notify("Demo Started!")
     yield
     demo.stop()
     train_watcher_task.cancel()
