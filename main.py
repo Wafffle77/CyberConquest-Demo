@@ -88,17 +88,27 @@ async def crane_watcher():
             demo.crane.stop()
         await asyncio.sleep(30)
 
+last_state_request = datetime.now()
+async def activity_watcher():
+    while True:
+        if last_state_request < datetime.now() - timedelta(minutes=15):
+            demo.train.stop()
+            demo.crane.stop()
+        await asyncio.sleep(60)
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global demo
     demo = await init_demo()
     train_watcher_task = asyncio.create_task(train_watcher())
     crane_watcher_task = asyncio.create_task(crane_watcher())
+    activity_watcher_task = asyncio.create_task(activity_watcher())
     await notifications.notify("Demo Started!")
     yield
-    demo.stop()
     train_watcher_task.cancel()
     crane_watcher_task.cancel()
+    activity_watcher_task.cancel()
+    demo.stop()
  
 # FastAPI
 
@@ -108,6 +118,8 @@ app.frontend("/", directory="./frontend")
 
 @app.get("/state", response_model=StateResponse)
 def get_state():
+    global last_state_request
+    last_state_request = datetime.now()
     return to_response()
 
 @app.put("/train", response_model=StateResponse)
