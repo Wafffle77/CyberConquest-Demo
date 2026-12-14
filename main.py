@@ -154,7 +154,3 @@ def set_traffic_lights(body: Annotated[TrafficLightRequest, Body()], traffic_lig
         "trafficLightFront": demo.traffic_light_front,
     }[traffic_light].set(body.color)
     return to_response()
-
-@app.get("/reset_nfc")
-def reset_nfc_handler():
-    demo.intersection_back.reset_nfc()
