@@ -12,3 +12,9 @@ There are also several components that users cannot directly control:
 - Windmills
 
 The windmills are driven by the wind, of course, but the cars react to the various traffic-related components such as the train, traffic lights, and crossing guards.
+
+# Images and Videos
+![A windmill made of popsicle sticks, a plastic cup, and 3D-printed blades](images/windmill.jpg)
+![A GIF of a popsicle-stick crossing guard, LEGO traffic light, and LED strip cars](images/crossing_guard.gif)
+![A crane made of LEGO and foam](images/crane.jpg)
+![A GIF of a train going around a track, surrounding the previously mentioned demo](images/demo.gif)
